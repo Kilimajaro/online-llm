@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Hugging Face / local backbone (download separately)
+models/
+models/**
+
+# Intermediate training artifacts (keep online_final.pt tracked)
+checkpoints/online/stage*.pt
+checkpoints/online/online_best.pt
+checkpoints/online/*.log
+
+# Runtime / viz exports
+viz/trace_export.json
+*.pt.bak
+
+# Caches
+.cache/
+.pytest_cache/
+.mypy_cache/

@@ -1,0 +1,46 @@
+Always-On / Online LLM 设计相关文献（对应 0.md）
+存放目录: rw/
+
+[核心]
+1. coconut_hao2024_2412.06769.pdf
+   Hao et al. 2024. Training Large Language Models to Reason in a Continuous Latent Space (Coconut).
+   arXiv:2412.06769
+   代码: https://github.com/facebookresearch/coconut
+   方法: 最后一层 hidden 不解码为 token，直接作为下一步 input embedding（continuous thought）。
+
+2. latent_recurrent_depth_geiping2025_2502.05171.pdf
+   Geiping et al. 2025. Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach.
+   arXiv:2502.05171
+   代码: https://github.com/seal-rg/recurrent-pretraining
+   模型: https://huggingface.co/tomg-group-umd/huginn-0125
+   方法: 共享权重 recurrent block 在隐空间迭代任意深度；adapter(concat(state, input))。
+
+3. livemem_liu2026_2608.02515.pdf
+   Liu et al. 2026. LiveMem: Maintaining Memory State Continuity in Long-Running LLM Inference.
+   arXiv:2608.02515
+   代码: https://github.com/cafeii/LiveMem
+   方法: 并行 recurrent memory branch；上下文淘汰后信息必须仍能从 memory state 读出。
+
+4. ttt_lm_sun2024_2407.04620.pdf
+   Sun et al. 2024. Learning to (Learn at Test Time): RNNs with Expressive Hidden States.
+   arXiv:2407.04620
+   代码: https://github.com/test-time-training/ttt-lm-pytorch
+   方法: hidden state 本身是一个可在测试时训练的模型（fast weights）。
+
+5. inplace_ttt_feng2026_2604.06169.pdf
+   Feng et al. 2026. In-Place Test-Time Training.
+   arXiv:2604.06169
+   代码: https://github.com/ByteDance-Seed/In-Place-TTT
+   方法: 把 MLP 的 W_down 当作 fast weights；目标对齐 next-token prediction。
+
+[课程学习 / 配套]
+6. implicit_cot_deng2024_2405.14838.pdf
+   Deng et al. 2024. From Explicit CoT to Implicit CoT: Distilling Reasoning Steps into Hidden States.
+   Coconut 多阶段 curriculum 的直接来源。
+
+[CT-LLM，无公开 PDF]
+7. ctllm_jia2026_icml_abstract.txt
+   Chen Jia. Text Generation as Continuous Latent Dynamics via Reinforcement Learning. ICML 2026.
+   海报: https://icml.cc/virtual/2026/poster/66391
+   截至下载时 arXiv / OpenReview 无全文 PDF。
+   方法（摘要）: 内部状态按 neural ODE 演化；何时输出 token 与隐动力学联合用 RL 优化。

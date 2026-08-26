@@ -1,0 +1,35 @@
+{
+  "model": "openbmb/MiniCPM5-1B",
+  "params": 1080632832,
+  "tests": {
+    "intro": "我是 MiniCPM 系列模型，由面壁智能（ModelBest）和 OpenBMB 开源社区开发。具备强大的自然语言处理与分析能力。",
+    "in_session": {
+      "reply": "用户名叫李明，最喜欢的水果是荔枝，住在杭州。",
+      "hit": true
+    },
+    "silent": {
+      "reply": "密码代号是“蓝鲸”，日期是2026年8月26日。",
+      "hit": true
+    },
+    "turnover": {
+      "reply": "项目名称是“智慧城市大脑”，负责人是“张伟”。",
+      "hit": false,
+      "kv_before": 45,
+      "kv_after": 28,
+      "window": 48
+    },
+    "ttt": {
+      "loss": 7.349660396575928,
+      "p_zhao_before": 9.906008199322969e-05,
+      "p_zhao_after": 0.00011803459346992895,
+      "top_before": "面",
+      "top_after": "面"
+    }
+  },
+  "figures": [
+    "viz/minicpm_state_pca.png",
+    "viz/minicpm_state_heatmap.png",
+    "viz/minicpm_gates.png",
+    "viz/minicpm_cosine_memory.png"
+  ]
+}

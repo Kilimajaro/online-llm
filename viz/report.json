@@ -1,0 +1,27 @@
+{
+  "params": 193410,
+  "steps": 1200,
+  "acc_heldout_idle0": 0.6,
+  "acc_heldout_idle6": 0.725,
+  "acc_train_idle2": 0.725,
+  "acc_silent": 1.0,
+  "chance_baseline": 0.1667,
+  "ttt_mean_delta": 0.0048,
+  "demo_facts": [
+    "bob color is gold .",
+    "bob likes apples ."
+  ],
+  "demo_questions": [
+    "what color is bob ?",
+    "what does bob like ?"
+  ],
+  "final_loss": 0.3381,
+  "figures": [
+    "viz/train_loss.png",
+    "viz/state_pca.png",
+    "viz/state_heatmap.png",
+    "viz/gates.png",
+    "viz/memory_slots.png",
+    "viz/cosine_memory.png"
+  ]
+}
